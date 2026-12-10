@@ -64,6 +64,20 @@
   .service-price { text-align: right; flex-shrink: 0; }
   .service-price strong { font-size: 18px; display: block; }
   .service-price span { font-size: 13px; color: #777; }
+
+  .rating-summary { font-size: 14px; font-weight: 600; color: #f5a623; margin-left: 8px; }
+  .review-item { padding: 16px 0; border-bottom: 1px solid #eee; }
+  .review-item:last-child { border-bottom: none; }
+  .review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .review-stars { color: #f5a623; letter-spacing: 2px; }
+  .review-author { font-weight: 600; font-size: 14px; }
+  .review-date { font-size: 13px; color: #999; }
+  .review-item p { font-size: 14px; color: #444; line-height: 1.4; }
+  .review-reply {
+    margin-top: 10px; padding: 10px 14px;
+    background: #f6f7f9; border-left: 3px solid #1e3a5f; border-radius: 4px;
+    font-size: 14px; color: #444;
+  }
 </style>
 </head>
 <body>
@@ -130,6 +144,27 @@
         </#list>
       <#else>
         <p class="muted">This mechanic hasn't published any services yet.</p>
+      </#if>
+    </div>
+
+    <div class="card">
+      <h3>Reviews<#if reviews?has_content> <span class="rating-summary">&#9733; ${averageRating?string("0.0")} · ${reviews?size} review<#if reviews?size != 1>s</#if></span></#if></h3>
+      <#if reviews?has_content>
+        <#list reviews as r>
+          <div class="review-item">
+            <div class="review-head">
+              <span class="review-stars"><#list 1..5 as i><#if i lte (r.rating!0)>&#9733;<#else>&#9734;</#if></#list></span>
+              <span class="review-author"><#-- first name only, for privacy -->${(r.customer.name?has_content)?then(r.customer.name?trim?split(" ")[0], "Customer")}</span>
+              <#if r.createdAt??><span class="review-date">${reviewDateFmt.format(r.createdAt)}</span></#if>
+            </div>
+            <#if r.comment?has_content><p>${r.comment}</p></#if>
+            <#if r.providerReply?has_content>
+              <div class="review-reply"><strong>Reply from ${provider.name!"the mechanic"}:</strong> ${r.providerReply}</div>
+            </#if>
+          </div>
+        </#list>
+      <#else>
+        <p class="muted">No reviews yet.</p>
       </#if>
     </div>
   </div>

@@ -20,6 +20,7 @@ import com.team12.AutoAid.dto.BookingForm;
 import com.team12.AutoAid.entity.Customer;
 import com.team12.AutoAid.service.BookingService;
 import com.team12.AutoAid.service.CustomerService;
+import com.team12.AutoAid.service.ReviewService;
 
 import jakarta.validation.Valid;
 
@@ -37,10 +38,13 @@ public class BookingPageController {
 
     private final BookingService bookingService;
     private final CustomerService customerService;
+    private final ReviewService reviewService;
 
-    public BookingPageController(BookingService bookingService, CustomerService customerService) {
+    public BookingPageController(BookingService bookingService, CustomerService customerService,
+                                 ReviewService reviewService) {
         this.bookingService = bookingService;
         this.customerService = customerService;
+        this.reviewService = reviewService;
     }
 
     /** My Requests: every booking this customer has made. */
@@ -49,6 +53,7 @@ public class BookingPageController {
         try {
             model.addAttribute("customer", customerService.getCustomerById(customerId));
             model.addAttribute("bookings", bookingService.getBookingsForCustomer(customerId));
+            model.addAttribute("reviews", reviewService.getReviewsByBookingForCustomer(customerId));
         } catch (ResponseStatusException e) {
             return customerNotFound(customerId, model);
         }
