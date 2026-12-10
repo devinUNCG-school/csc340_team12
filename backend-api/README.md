@@ -19,10 +19,10 @@ The app follows Spring MVC: a **controller** handles the request, a **service** 
 | US-2 Search for providers | `MechanicPageController` | `ProviderService` | `ProviderRepository`, `ServiceRepository` / `Provider`, `Service` | `customer/mechanics`, `customer/mechanic-profile` | Za'Kwon Hall |
 | US-3 Book a service | `BookingPageController` (pages), `BookingController` (REST) | `BookingService` | `BookingRepository` / `Booking`; form: `dto/BookingForm` | `customer/book`, `customer/history` | Za'Kwon Hall |
 | US-4 Write a review | `ReviewPageController` (pages), `ReviewController` (REST) | `ReviewService` | `ReviewRepository` / `Review` | `customer/review`, `customer/history`, `customer/mechanic-profile` | Za'Kwon Hall (pages), Devin Hawkins (REST API) |
-| US-5 Create/modify provider profile | `ProviderController` (REST) | `ProviderService` | `ProviderRepository` / `Provider` | Provider pages in progress | Devin Hawkins |
-| US-6 Define services and pricing | In progress | `ServiceService` / `ServiceServiceImpl` | `ServiceRepository` / `Service` | In progress | Devin Hawkins |
-| US-7 Reply to reviews | `ReviewController` (REST) | `ReviewService` | `ReviewRepository` / `Review` | Reply shown on `customer/mechanic-profile`; reply page in progress | Devin Hawkins |
-| US-8 View customer statistics | In progress | — | `BookingRepository`, `ReviewRepository` | `provider/dashboard` (in progress) | Devin Hawkins |
+| US-5 Create/modify provider profile | `ProviderProfilePageController` (pages), `ProviderController` (REST) | `ProviderService` | `ProviderRepository` / `Provider` | `provider/profile-form` | Devin Hawkins |
+| US-6 Define services and pricing | `ProviderServicesPageController` | `ServiceService` / `ServiceServiceImpl`, `ProviderService` | `ServiceRepository` / `Service` | `provider/services`, `customer/mechanic-profile` | Devin Hawkins |
+| US-7 Reply to reviews | `ProviderReviewsPageController` (pages), `ReviewController` (REST) | `ReviewService` | `ReviewRepository` / `Review` | `provider/reviews`, `customer/mechanic-profile` | Devin Hawkins |
+| US-8 View customer statistics | `ProviderDashboardController` | `ProviderService`, `ReviewService` | `BookingRepository` / `Booking`, `ReviewRepository` / `Review` | `provider/portal-dashboard` | Devin Hawkins |
 
 ## REST API Endpoints
 
