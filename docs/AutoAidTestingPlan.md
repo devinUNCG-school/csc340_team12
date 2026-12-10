@@ -38,14 +38,14 @@
 3. C1 filters by the specialty "Oil Change" and sees P1 in the results.
 4. C1 selects P1 to view their profile, specialties, certifications, services S1 and S2, and reviews.
 
-#### 4. Customer: US-3 — Book a service session, US-4 — Write a review after a session
+#### 4. Customer: US-3 — Book a service, US-4 — Write a review after a booking
 
 1. Customer C2 registers for the first time and creates a profile with their vehicle information.
 2. C2 goes to **My Requests** and selects **+ Book a Service**.
 3. C2 chooses service S1 from P1, picks a date and time, enters an issue description ("Oil change light is on"), chooses **One-time service**, and submits.
 4. Booking B1 appears under **My Requests** with status **Pending**.
 5. C2 books a second service S2 as a **Monthly** recurring checkup, then cancels it; it shows as **Cancelled**.
-6. After the session, C2 selects **Write a Review** on B1, gives 5 stars and the comment "Fast and friendly, fixed it in my driveway," and submits.
+6. After the service, C2 selects **Write a Review** on B1, gives 5 stars and the comment "Fast and friendly, fixed it in my driveway," and submits.
 7. Review R1 is saved: B1 shows the rating under **My Requests**, and R1 is visible to other customers on P1's profile.
 8. C2 cannot write a second review for B1, and cannot review the cancelled booking.
 

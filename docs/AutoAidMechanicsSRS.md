@@ -3,8 +3,8 @@
 **Project Name:** AutoAid \
 **Team:** Devin Hawkins - Provider, Za'kwon Hall - Customer \
 **Course:** CSC 340\
-**Version:** 1.0\
-**Date:** 2026-09-17
+**Version:** 2.0\
+**Date:** 2026-12-10
 
 ---
 
@@ -25,16 +25,20 @@
 
 **Scope (this semester):**
 - Profiles
-- Search Services
+- Provider search
 - Booking
-- Parts
-- Reviews
+- Services and pricing
+- Reviews and provider replies
+- Provider dashboard (customer statistics)
 
 **Out of scope (deferred):**
 - Availability, portfolios, and profession-specific credentials
 - Granular classifications of work types, specialized parts, and detailing packages
 - Advanced time/location scheduling, work hours, and detailed needed parts management
-- Variety in expertise tracking, 1–5 star ratings, and personalized recommendations
+- Variety in expertise tracking and personalized recommendations
+- Parts management
+- User login and authentication (customers and providers open their account from the home page)
+- Payments
 
 ---
 
@@ -47,107 +51,115 @@
 
   _Acceptance:_
   ```gherkin
-  Scenario: Register with valid credentials
+  Scenario: Register with valid details
    Given I am not registered
-   When I provide my details and vehicle information
+   When I provide my name, email, phone number and vehicle information
    Then my profile should be created
-   And I can view my profile
+   And I can view and update my profile
   ```
 
-- **US-2 - Search for nearby providers**
+- **US-2 - Search for providers**
 
-  _Story:_ As a customer, I want to search for providers by service type and location so that I can find help quickly.
+  _Story:_ As a customer, I want to search for providers by name, issue or specialty so that I can find help quickly.
 
   _Acceptance:_
   ```gherkin
   Scenario: Search for a provider
-   Given I am logged in as a customer
-   When I select a service type and my location
-   Then I should see a list of matching nearby providers
+   Given I am on the Find Mechanics page
+   When I search by name or issue, or filter by a specialty
+   Then I should see a list of matching providers
+   And I can open a provider's profile to see their specialties, certifications, services and reviews
   ```
 
-- **US-3 - Book a service session**
+- **US-3 - Book a service**
 
   _Story:_ As a customer, I want to schedule a service appointment with a provider in order to have my car problem fixed.
 
   _Acceptance:_
   ```gherkin
-  Scenario: Book a service session
-   Given I am logged in as a customer
-   When I select a provider and choose an available time slot
-   Then I should receive a confirmation of the booking
-   And I can view it on my dashboard
+  Scenario: Book a service
+   Given I have a customer profile
+   When I choose a provider's service, a date and time, describe my issue, and choose one-time or recurring
+   Then the booking should be saved with status Pending
+   And I can view or cancel it under My Requests
   ```
 
-- **US-4 - Write a review after a session**
+- **US-4 - Write a review after a booking**
 
-  _Story:_ As a customer, I want to write a review after a session so that other customers can benefit from my experience.
+  _Story:_ As a customer, I want to write a review of a booking so that other customers can benefit from my experience.
 
   _Acceptance:_
   ```gherkin
   Scenario: Submit a review
-   Given I have completed a service session with a provider
-   When I submit a review for that session
-   Then the review should be saved and visible to other customers
+   Given I have a booking with a provider that is not cancelled
+   When I give it a rating from 1 to 5 stars and a comment
+   Then the review should be saved and visible to other customers on the provider's profile
+   And I cannot review the same booking twice
   ```
-### 2.2 Provider (Trainer) Stories
 
-- **US-5 - Create and update trainer profile**
+### 2.2 Provider (Mechanic) Stories
 
-  _Story:_ As a trainer, I want to create and update my profile so that I can attract clients.
+- **US-5 - Create and update provider profile**
+
+  _Story:_ As a mechanic, I want to create and update my profile so that I can attract customers.
 
   _Acceptance:_
   ```gherkin
-  Scenario: Create and update trainer profile
+  Scenario: Create and update provider profile
     Given I do not have a profile
-    When I provide my details and submit the form
+    When I provide my name, email, password, profession, specialties and certifications and submit the form
     Then my profile should be created
+    And I can update it later
     And the profile should be visible to customers
   ```
 
 - **US-6 - Define services and pricing**
 
-  _Story:_ As a trainer, I want to define my services and pricing so that customers understand my offerings.
+  _Story:_ As a mechanic, I want to define my services and pricing so that customers understand my offerings.
 
   _Acceptance:_
   ```gherkin
   Scenario: Define services and pricing
-    Given I am logged in as a trainer
-    When I add my services and set pricing
-    Then the services should be saved and visible to customers
+    Given I have a provider profile
+    When I add a service with a name, category, price and duration
+    Then the service should be saved and visible to customers
+    And I can hide it from customers or show it again
   ```
 
 - **US-7 - Respond to reviews**
 
-  _Story:_ As a trainer, I want to respond to reviews so that I can engage with clients.
+  _Story:_ As a mechanic, I want to respond to reviews so that I can engage with customers.
 
   _Acceptance:_
   ```gherkin
   Scenario: Respond to reviews
-    Given I am logged in as a trainer
-    When I receive a review for one of my sessions
-    Then I should be able to submit a response to the review
+    Given a customer has reviewed one of my bookings
+    When I submit a reply to the review
+    Then the reply should be saved
+    And it should appear under the review on my public profile
   ```
 
 - **US-8 - View customer statistics**
 
-  _Story:_ As a trainer, I want to view customer statistics so that I can tailor my coaching.
+  _Story:_ As a mechanic, I want to view customer statistics so that I can tailor my services.
 
   _Acceptance:_
   ```gherkin
   Scenario: View customer statistics
-    Given I am logged in as a trainer
-    When I access the dashboard
-    Then I should see relevant data about my customers' progress and engagement
+    Given I have a provider profile
+    When I open my dashboard
+    Then I should see my bookings and totals by status, number of customers, recurring checkups, most-booked services, customer vehicles and average rating
+    And I can confirm a booking or mark it completed
   ```
+
 
 ---
 
 ## 3. Non-Functional Requirements
 - **Performance:** 95% of search results should be returned in less than 2 seconds under typical load.
 - **Availability/Reliability:** The system should be available 99.5% of the time, with planned maintenance windows communicated in advance.
-- **Security/Privacy:** The system must implement secure authentication and authorization mechanisms. All sensitive data (payment info, location, vehicle details) should be encrypted in transit and at rest.
-- **Usability:** New users should be able to complete registration and book a service session within 5 minutes without external assistance.
+- **Security/Privacy:** Provider passwords are never returned by the API or shown on any page. Input is validated before it is saved. Customers can only review their own bookings, once per booking. Data is sent over HTTPS on the deployed site.
+- **Usability:** New users should be able to complete registration and book a service within 5 minutes without external assistance.
 
 ---
 

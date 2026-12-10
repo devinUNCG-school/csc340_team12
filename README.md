@@ -21,9 +21,9 @@ Built with Spring Boot, FreeMarker templates and PostgreSQL (Neon), deployed on 
     4. **US-4** Write a review - Rate a booking 1–5 stars with a comment; the review appears on the mechanic's profile.
 2. Provider (the user with the provider role):
     1. **US-5** Create/modify/remove provider profile - Profession, specialties and certifications that customers see when searching.
-    2. **US-6** Define services and pricing - Publish services with a category, description, price and duration.
+    2. **US-6** Define services and pricing - Publish services with a category, description, price and duration, and hide a service from customers or show it again.
     3. **US-7** Reply to reviews - Respond to a customer's review; the reply shows under the review on the mechanic's profile.
-    4. **US-8** View customer statistics - Bookings, customers' vehicles and issues, and totals for the provider's services.
+    4. **US-8** View customer statistics - Bookings, customers' vehicles and issues, and totals for the provider's services, plus confirming a booking or marking it completed.
 
 See [backend-api/README.md](backend-api/README.md) for how each use case maps to the code and its current status, and [docs/AutoAidTestingPlan.md](docs/AutoAidTestingPlan.md) for the test scenarios.
 
