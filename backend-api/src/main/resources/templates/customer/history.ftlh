@@ -138,6 +138,18 @@
     white-space: nowrap;
   }
   .freq-tag { color: #e8590c; font-weight: 600; }
+  .review-btn {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .review-btn:hover { background: #16304f; }
+  .reviewed { color: #f5a623; font-size: 18px; letter-spacing: 2px; white-space: nowrap; }
 
   .banner { border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-weight: 600; }
   .banner.success { background: #e7f6ec; color: #1e6b3a; border: 1px solid #b7e1c4; }
@@ -201,6 +213,12 @@
               <span class="status-pill status-pending">Pending</span>
             <#else>
               <span class="status-pill status-progress">${st?replace("_", " ")?capitalize}</span>
+            </#if>
+            <#assign rv = reviews[b.id?c]!"">
+            <#if rv?has_content>
+              <span class="reviewed" title="You rated this ${rv.rating!0}/5"><#list 1..5 as i><#if i lte (rv.rating!0)>&#9733;<#else>&#9734;</#if></#list></span>
+            <#elseif st != "CANCELLED">
+              <a class="review-btn" href="/customers/${customer.id?c}/bookings/${b.id?c}/review">Write a Review</a>
             </#if>
             <#if st != "COMPLETED" && st != "CANCELLED">
               <form action="/customers/${customer.id?c}/bookings/${b.id?c}/cancel" method="post"
