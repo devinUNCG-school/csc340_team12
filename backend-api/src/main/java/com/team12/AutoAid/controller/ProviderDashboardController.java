@@ -28,7 +28,7 @@ import com.team12.AutoAid.service.ReviewService;
 @RequestMapping("/provider-portal/{providerId}")
 public class ProviderDashboardController {
 private static final DateTimeFormatter DISPLAY_FORMAT = DateTimeFormatter.ofPattern("EEE, MMM d 'at' h:mm a");
-/** Status a provider can move a booking to, from the status it must be in now. /
+    /** Status a provider can move a booking to, from the status it must be in now. */
 private static final Map<String, List<String>> ALLOWED_CHANGES = Map.of(
 "CONFIRMED", List.of("PENDING"),
 "COMPLETED", List.of("PENDING", "CONFIRMED"));
@@ -79,7 +79,7 @@ model.addAttribute("frequencies", BookingService.FREQUENCIES);
 model.addAttribute("dateFmt", DISPLAY_FORMAT);
 return "provider/portal-dashboard";
 }
-/** Provider confirms a pending booking or marks it completed. /
+    /** Provider confirms a pending booking or marks it completed. */
 @PostMapping("/bookings/{bookingId}/status")
 public String changeBookingStatus(@PathVariable Long providerId, @PathVariable Long bookingId,
 @RequestParam String status, Model model,
@@ -109,17 +109,17 @@ return bookingRepository.findAll().stream()
 private static String status(Booking b) {
 return b.getStatus() == null ? "PENDING" : b.getStatus().toUpperCase();
 }
-/** "2018 Honda Civic" from the customer's vehicle fields, or null if none are filled in. /
+    /** "2018 Honda Civic" from the customer's vehicle fields, or null if none are filled in. */
 private static String vehicle(Customer c) {
 if (c == null) {
 return null;
 }
 String text = ((c.getVehicleYear() == null ? "" : c.getVehicleYear() + " ")
-(c.getVehicleMake() == null ? "" : c.getVehicleMake() + " ")
-(c.getVehicleModel() == null ? "" : c.getVehicleModel())).trim();
+                + (c.getVehicleMake() == null ? "" : c.getVehicleMake() + " ")
+                + (c.getVehicleModel() == null ? "" : c.getVehicleModel())).trim();
 return text.isEmpty() ? null : text;
 }
-/** The 3 most common values, most common first, as label -> count. /
+    /** The 3 most common values, most common first, as label -> count. */
 private static Map<String, Long> countTop(List<Booking> bookings, Function<Booking, String> key) {
 return bookings.stream()
 .map(key)

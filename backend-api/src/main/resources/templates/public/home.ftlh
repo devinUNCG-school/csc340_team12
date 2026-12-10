@@ -275,7 +275,7 @@
       starts here.</p>
     <div class="hero-buttons">
       <button class="btn-customer" onclick="location.href='/customers/new'">I'm a Customer</button>
-      <button class="btn-mechanic" onclick="location.href='/customers/new'">I'm a Mechanic</button>
+      <button class="btn-mechanic" onclick="location.href='/provider-portal/new'">I'm a Mechanic</button>
     </div>
   </section>
 

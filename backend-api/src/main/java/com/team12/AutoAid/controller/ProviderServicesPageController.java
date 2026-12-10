@@ -90,10 +90,10 @@ return render(provider.get(), service, price, durationMinutes, errors, model);
 service.setProvider(provider.get());
 service.setStatus("PUBLISHED");
 serviceService.saveService(service);
-redirectAttributes.addFlashAttribute("success", """ + service.getName() + "" is now listed on your profile.");
+redirectAttributes.addFlashAttribute("success", "\"" + service.getName() + "\" is now listed on your profile.");
 return "redirect:/provider-portal/" + providerId + "/services";
 }
-/** Archive a service (hide it from customers) or publish it again. /
+    /** Archive a service (hide it from customers) or publish it again. */
 @PostMapping("/{serviceId}/status")
 public String changeStatus(@PathVariable Long providerId, @PathVariable Long serviceId,
 @RequestParam String status, Model model,
@@ -107,8 +107,8 @@ return "error";
 service.get().setStatus(status);
 serviceService.saveService(service.get());
 redirectAttributes.addFlashAttribute("success", "ARCHIVED".equals(status)
-? """ + service.get().getName() + "" is hidden from customers."
-: """ + service.get().getName() + "" is listed again.");
+? "\"" + service.get().getName() + "\" is hidden from customers."
+: "\"" + service.get().getName() + "\" is listed again.");
 return "redirect:/provider-portal/" + providerId + "/services";
 }
 private String render(Provider provider, Service form, String priceText, String durationText,

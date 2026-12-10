@@ -13,11 +13,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.team12.AutoAid.entity.Provider;
 import com.team12.AutoAid.service.ProviderService;
-        
+
 @Controller
 @RequestMapping("/provider-portal")
 public class ProviderProfilePageController {
-private static final String EMAIL_PATTERN = "^[^@\s]+@[^@\s]+\.[^@\s]+$";
+private static final String EMAIL_PATTERN = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$";
 private final ProviderService providerService;
 public ProviderProfilePageController(ProviderService providerService) {
 this.providerService = providerService;
@@ -26,7 +26,7 @@ this.providerService = providerService;
 public String portalHome() {
 return "redirect:/provider-portal/new";
 }
-/** Register as a mechanic, or choose an existing mechanic account. /
+    /** Register as a mechanic, or choose an existing mechanic account. */
 @GetMapping("/new")
 public String showRegisterForm(Model model) {
 return renderForm(new Provider(), "", "", null, true, model);
@@ -61,7 +61,7 @@ errors.add(e.getMessage());
 provider.setPassword(null);
 return renderForm(provider, specialties, certifications, errors, true, model);
 }
-/** Edit profile form. /
+    /** Edit profile form. */
 @GetMapping("/{providerId}/profile")
 public String showProfile(@PathVariable Long providerId, Model model) {
 Optional<Provider> provider = providerService.getProviderById(providerId);
@@ -137,7 +137,7 @@ errors.add("Please list at least one specialty so customers can find you.");
 }
 return errors;
 }
-/** "Brakes, Oil Change , ,Battery" -> [Brakes, Oil Change, Battery] /
+    /** "Brakes, Oil Change , ,Battery" -> [Brakes, Oil Change, Battery] */
 private static List<String> splitList(String text) {
 if (text == null || text.isBlank()) {
 return new ArrayList<>();

@@ -18,7 +18,7 @@ import com.team12.AutoAid.service.ReviewService;
 @Controller
 @RequestMapping("/provider-portal/{providerId}/reviews")
 public class ProviderReviewsPageController {
-/** Matches the default length of the provider_reply column. /
+    /** Matches the default length of the provider_reply column. */
 private static final int MAX_REPLY_LENGTH = 255;
 private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy");
 private final ProviderService providerService;
