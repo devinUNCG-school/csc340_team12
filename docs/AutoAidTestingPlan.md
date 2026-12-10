@@ -1,6 +1,6 @@
 **Project Name:** AutoAid Mechanics \
 **Version:** 1.0 \
-**Date:** 2026-12-09 \
+**Date:** 2026-12-10 \
 **Purpose:** Requirements test plan for the AutoAid Mechanics application
 
 **Live app:** https://csc340-team12.onrender.com (free tier: the first request can take up to a minute while the server wakes up)
@@ -17,11 +17,11 @@
 
 #### 1. Provider: US-5 — Create and update provider profile, US-6 — Define services and pricing
 
-1. Provider P1 creates a profile with name, email, phone number, profession ("Mobile Mechanic"), specialties ("Brakes", "Oil Change") and certifications ("ASE Certified").
-2. P1 updates their profile to add the specialty "Battery".
-3. P1 creates a new service S1 "Oil Change" with category, description and price ($49.99).
-4. P1 creates a second service S2 "Brake Inspection" ($79.99).
-5. P1 logs out.
+1. Provider P1 opens the home page, selects **I'm a Mechanic**, and creates a profile with name, email, password, phone number, profession ("Mobile Mechanic"), specialties ("Brakes", "Oil Change") and certifications ("ASE Certified"), then selects **Create My Profile**.
+2. On **My Mechanic Profile**, P1 adds the specialty "Battery" and selects **Save Changes**.
+3. On **My Services**, P1 adds service S1 "Oil Change" with category, description, price ($49.99) and duration, and selects **Add Service**.
+4. P1 adds a second service S2 "Brake Inspection" ($79.99). Both services now show on P1's public profile.
+5. P1 returns to the home page.
 
 #### 2. Customer: US-1 — Create and manage customer profile
 
@@ -51,17 +51,17 @@
 
 #### 5. Provider: US-7 — Respond to reviews
 
-1. Provider P1 logs in and navigates to their reviews.
-2. P1 selects review R1 and replies "Thanks for choosing AutoAid!"
+1. Provider P1 opens **I'm a Mechanic**, picks their account under "Already a mechanic on AutoAid?", and opens **Reviews**.
+2. P1 finds review R1 under "Waiting for a reply", enters "Thanks for choosing AutoAid!" and selects **Post Reply**.
 3. The reply is saved and appears under R1 on P1's public profile.
 
 #### 6. Provider: US-8 — View customer statistics
 
-1. Provider P1 logs in and navigates to the statistics dashboard.
+1. Provider P1 opens their account from **I'm a Mechanic** and lands on the **Dashboard**.
 2. P1 views their customers' bookings: customer name, vehicle, service, scheduled time, issue description and status.
-3. P1 views totals: number of bookings, pending vs. completed, most-booked service and average rating.
-4. P1 uses the common issues to adjust their services.
-5. P1 logs out.
+3. P1 views totals: total bookings, pending, confirmed, completed and cancelled bookings, number of customers, recurring checkups, most-booked services, customer vehicles and average rating.
+4. P1 selects **Confirm** on booking B1, then **Mark completed**; C2 now sees B1 as **Completed** under **My Requests**.
+5. P1 returns to the home page.
 
 ## CROSS-CUTTING TEST SCENARIOS (Non-Functional Requirements)
 
